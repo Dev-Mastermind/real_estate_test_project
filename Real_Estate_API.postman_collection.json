@@ -1,0 +1,1196 @@
+{
+	"info": {
+		"_postman_id": "real-estate-api-collection",
+		"name": "Real Estate API Collection",
+		"description": "Complete API collection for Real Estate Listings API with Node.js and Laravel endpoints. This collection includes CRUD operations, MongoDB aggregation, validation tests, and error handling scenarios.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "real-estate-api-exporter"
+	},
+	"variable": [
+		{
+			"key": "base_url_nodejs",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "base_url_laravel",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "content_type",
+			"value": "application/json",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Node.js API (Port 3000)",
+			"description": "REST API built with Node.js, Express, MySQL, and MongoDB. Includes CRUD operations for listings and MongoDB aggregation for statistics.",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_nodejs}}/health",
+							"host": [
+								"{{base_url_nodejs}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check if the Node.js API is running and healthy"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has correct structure\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('status');",
+									"    pm.expect(jsonData).to.have.property('message');",
+									"    pm.expect(jsonData.status).to.eql('OK');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/health",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"health"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"status\": \"OK\",\n  \"message\": \"Real Estate API is running\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Get All Listings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/listings",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"listings"
+							]
+						},
+						"description": "Retrieve all real estate listings"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/listings",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Modern Apartment\",\n    \"city\": \"New York\",\n    \"price\": \"250000.00\",\n    \"bedrooms\": 2,\n    \"agentId\": 101,\n    \"created_at\": \"2025-09-26T09:07:05.000Z\",\n    \"updated_at\": \"2025-09-26T09:07:05.000Z\"\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Cozy Suburban Home\",\n    \"city\": \"Chicago\",\n    \"price\": \"320000.00\",\n    \"bedrooms\": 3,\n    \"agentId\": 102,\n    \"created_at\": \"2025-09-26T09:07:05.000Z\",\n    \"updated_at\": \"2025-09-26T09:07:05.000Z\"\n  }\n]"
+						}
+					]
+				},
+				{
+					"name": "Get Listing by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/listings/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"listings",
+								"1"
+							]
+						},
+						"description": "Retrieve a specific listing by ID"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/listings/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": 1,\n  \"title\": \"Modern Apartment\",\n  \"city\": \"New York\",\n  \"price\": \"250000.00\",\n  \"bedrooms\": 2,\n  \"agentId\": 101,\n  \"created_at\": \"2025-09-26T09:07:05.000Z\",\n  \"updated_at\": \"2025-09-26T09:07:05.000Z\"\n}"
+						},
+						{
+							"name": "Not Found Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/listings/999",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings",
+										"999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": true,\n  \"message\": \"Listing not found\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Create New Listing",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Luxury Penthouse\",\n  \"city\": \"Miami\",\n  \"price\": 750000,\n  \"bedrooms\": 4,\n  \"agentId\": 103\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/listings",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"listings"
+							]
+						},
+						"description": "Create a new real estate listing"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Luxury Penthouse\",\n  \"city\": \"Miami\",\n  \"price\": 750000,\n  \"bedrooms\": 4,\n  \"agentId\": 103\n}"
+								},
+								"url": {
+									"raw": "http://localhost:3000/listings",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": 6,\n  \"title\": \"Luxury Penthouse\",\n  \"city\": \"Miami\",\n  \"price\": \"750000.00\",\n  \"bedrooms\": 4,\n  \"agentId\": 103,\n  \"created_at\": \"2025-09-26T14:30:00.000Z\",\n  \"updated_at\": \"2025-09-26T14:30:00.000Z\"\n}"
+						},
+						{
+							"name": "Validation Error Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Test Property\",\n  \"city\": \"Boston\",\n  \"price\": -100000,\n  \"bedrooms\": 2,\n  \"agentId\": 101\n}"
+								},
+								"url": {
+									"raw": "http://localhost:3000/listings",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": true,\n  \"message\": \"Price must be a positive number\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Update Listing",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"price\": 275000,\n  \"bedrooms\": 3\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/listings/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"listings",
+								"1"
+							]
+						},
+						"description": "Update an existing listing"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"price\": 275000,\n  \"bedrooms\": 3\n}"
+								},
+								"url": {
+									"raw": "http://localhost:3000/listings/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": 1,\n  \"title\": \"Modern Apartment\",\n  \"city\": \"New York\",\n  \"price\": \"275000.00\",\n  \"bedrooms\": 3,\n  \"agentId\": 101,\n  \"created_at\": \"2025-09-26T09:07:05.000Z\",\n  \"updated_at\": \"2025-09-26T14:35:00.000Z\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Delete Listing",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/listings/6",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"listings",
+								"6"
+							]
+						},
+						"description": "Delete a listing by ID"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/listings/6",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings",
+										"6"
+									]
+								}
+							},
+							"status": "No Content",
+							"code": 204,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": ""
+						},
+						{
+							"name": "Not Found Response",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/listings/999",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings",
+										"999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": true,\n  \"message\": \"Listing not found\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Active Agents Stats",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/stats/active-agents",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"stats",
+								"active-agents"
+							]
+						},
+						"description": "Get statistics for active agents including listings count and total views"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/stats/active-agents",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"stats",
+										"active-agents"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n  {\n    \"agent\": \"Carol Lee\",\n    \"listings\": 1,\n    \"totalViews\": 200\n  },\n  {\n    \"agent\": \"Alice Smith\",\n    \"listings\": 1,\n    \"totalViews\": 75\n  }\n]"
+						}
+					]
+				}
+			],
+			"description": "Node.js API endpoints running on port 3000"
+		},
+		{
+			"name": "Laravel API (Port 8000)",
+			"description": "PHP Laravel API with Eloquent ORM. Provides CRUD operations for listings with automatic data formatting and validation.",
+			"item": [
+				{
+					"name": "Get All Listings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/laravel/listings",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"laravel",
+								"listings"
+							]
+						},
+						"description": "Get all listings from Laravel API with source field"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8000/api/laravel/listings",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8000",
+									"path": [
+										"api",
+										"laravel",
+										"listings"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Modern Apartment\",\n    \"city\": \"New York\",\n    \"price\": \"250,000.00\",\n    \"bedrooms\": 2,\n    \"agentId\": 101,\n    \"created_at\": \"2025-09-26 14:07:05\",\n    \"updated_at\": \"2025-09-26 14:07:05\",\n    \"source\": \"laravel\"\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Cozy Suburban Home\",\n    \"city\": \"Chicago\",\n    \"price\": \"320,000.00\",\n    \"bedrooms\": 3,\n    \"agentId\": 102,\n    \"created_at\": \"2025-09-26 14:07:05\",\n    \"updated_at\": \"2025-09-26 14:07:05\",\n    \"source\": \"laravel\"\n  }\n]"
+						}
+					]
+				},
+				{
+					"name": "Get Single Listing",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/laravel/listings/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"laravel",
+								"listings",
+								"1"
+							]
+						},
+						"description": "Get a specific listing by ID from Laravel API"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8000/api/laravel/listings/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8000",
+									"path": [
+										"api",
+										"laravel",
+										"listings",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": 1,\n  \"title\": \"Modern Apartment\",\n  \"city\": \"New York\",\n  \"price\": \"250,000.00\",\n  \"bedrooms\": 2,\n  \"agentId\": 101,\n  \"created_at\": \"2025-09-26 14:07:05.000000Z\",\n  \"updated_at\": \"2025-09-26 14:07:05.000000Z\",\n  \"source\": \"laravel\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Create Listing",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Laravel Model Property\",\n  \"city\": \"Miami\",\n  \"price\": 850000,\n  \"bedrooms\": 4,\n  \"agentId\": 103\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/laravel/listings",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"laravel",
+								"listings"
+							]
+						},
+						"description": "Create a new listing using Laravel Eloquent Model"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Laravel Model Property\",\n  \"city\": \"Miami\",\n  \"price\": 850000,\n  \"bedrooms\": 4,\n  \"agentId\": 103\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8000/api/laravel/listings",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8000",
+									"path": [
+										"api",
+										"laravel",
+										"listings"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": 8,\n  \"title\": \"Laravel Model Property\",\n  \"city\": \"Miami\",\n  \"price\": \"850,000.00\",\n  \"bedrooms\": 4,\n  \"agentId\": 103,\n  \"created_at\": \"2025-09-26T14:30:00.000000Z\",\n  \"updated_at\": \"2025-09-26T14:30:00.000000Z\",\n  \"source\": \"laravel\"\n}"
+						},
+						{
+							"name": "Validation Error Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Invalid Property\",\n  \"city\": \"Test\",\n  \"price\": -1000,\n  \"bedrooms\": 0,\n  \"agentId\": 101\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8000/api/laravel/listings",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8000",
+									"path": [
+										"api",
+										"laravel",
+										"listings"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": true,\n  \"message\": \"Validation failed\",\n  \"errors\": {\n    \"price\": [\"The price field must be at least 0.\"],\n    \"bedrooms\": [\"The bedrooms field must be at least 1.\"]\n  }\n}"
+						}
+					]
+				},
+				{
+					"name": "Update Listing",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"price\": 900000,\n  \"bedrooms\": 5\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/laravel/listings/8",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"laravel",
+								"listings",
+								"8"
+							]
+						},
+						"description": "Update an existing listing using Laravel Eloquent Model"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"price\": 900000,\n  \"bedrooms\": 5\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8000/api/laravel/listings/8",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8000",
+									"path": [
+										"api",
+										"laravel",
+										"listings",
+										"8"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": 8,\n  \"title\": \"Laravel Model Property\",\n  \"city\": \"Miami\",\n  \"price\": \"900,000.00\",\n  \"bedrooms\": 5,\n  \"agentId\": 103,\n  \"created_at\": \"2025-09-26T14:30:00.000000Z\",\n  \"updated_at\": \"2025-09-26T14:35:00.000000Z\",\n  \"source\": \"laravel\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Delete Listing",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/laravel/listings/8",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"laravel",
+								"listings",
+								"8"
+							]
+						},
+						"description": "Delete a listing using Laravel Eloquent Model"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8000/api/laravel/listings/8",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8000",
+									"path": [
+										"api",
+										"laravel",
+										"listings",
+										"8"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"message\": \"Listing deleted successfully\",\n  \"source\": \"laravel\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Laravel API endpoints running on port 8000 with Eloquent Models"
+		},
+		{
+			"name": "Test Scenarios",
+			"description": "Comprehensive test scenarios including CRUD flows, validation tests, error handling, and MongoDB aggregation testing.",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"// Set up test data for scenarios",
+							"pm.collectionVariables.set('test_timestamp', new Date().getTime());",
+							"pm.collectionVariables.set('test_city', 'Test City ' + pm.collectionVariables.get('test_timestamp'));",
+							"pm.collectionVariables.set('test_title', 'Test Property ' + pm.collectionVariables.get('test_timestamp'));"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"item": [
+				{
+					"name": "Complete CRUD Flow",
+					"item": [
+						{
+							"name": "1. Create Listing",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Test Property\",\n  \"city\": \"San Francisco\",\n  \"price\": 850000,\n  \"bedrooms\": 3,\n  \"agentId\": 101\n}"
+								},
+								"url": {
+									"raw": "http://localhost:3000/listings",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings"
+									]
+								},
+								"description": "Step 1: Create a new listing"
+							}
+						},
+						{
+							"name": "2. Read Created Listing",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/listings/{{listing_id}}",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings",
+										"{{listing_id}}"
+									]
+								},
+								"description": "Step 2: Read the created listing (replace {{listing_id}} with actual ID)"
+							}
+						},
+						{
+							"name": "3. Update Listing",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"price\": 900000,\n  \"bedrooms\": 4\n}"
+								},
+								"url": {
+									"raw": "http://localhost:3000/listings/{{listing_id}}",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings",
+										"{{listing_id}}"
+									]
+								},
+								"description": "Step 3: Update the listing (replace {{listing_id}} with actual ID)"
+							}
+						},
+						{
+							"name": "4. Delete Listing",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/listings/{{listing_id}}",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings",
+										"{{listing_id}}"
+									]
+								},
+								"description": "Step 4: Delete the listing (replace {{listing_id}} with actual ID)"
+							}
+						}
+					],
+					"description": "Complete CRUD workflow test"
+				},
+				{
+					"name": "Validation Tests",
+					"item": [
+						{
+							"name": "Invalid Price (Negative)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Invalid Property\",\n  \"city\": \"Boston\",\n  \"price\": -100000,\n  \"bedrooms\": 2,\n  \"agentId\": 101\n}"
+								},
+								"url": {
+									"raw": "http://localhost:3000/listings",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings"
+									]
+								},
+								"description": "Test validation with negative price"
+							}
+						},
+						{
+							"name": "Invalid Bedrooms (Zero)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Invalid Property\",\n  \"city\": \"Boston\",\n  \"price\": 300000,\n  \"bedrooms\": 0,\n  \"agentId\": 101\n}"
+								},
+								"url": {
+									"raw": "http://localhost:3000/listings",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings"
+									]
+								},
+								"description": "Test validation with zero bedrooms"
+							}
+						},
+						{
+							"name": "Missing Required Fields",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Incomplete Property\",\n  \"city\": \"Boston\"\n}"
+								},
+								"url": {
+									"raw": "http://localhost:3000/listings",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings"
+									]
+								},
+								"description": "Test validation with missing required fields"
+							}
+						}
+					],
+					"description": "Test various validation scenarios"
+				},
+				{
+					"name": "Error Handling Tests",
+					"item": [
+						{
+							"name": "Non-existent Listing",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/listings/99999",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings",
+										"99999"
+									]
+								},
+								"description": "Test 404 error for non-existent listing"
+							}
+						},
+						{
+							"name": "Invalid ID Format",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/listings/invalid",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"listings",
+										"invalid"
+									]
+								},
+								"description": "Test 400 error for invalid ID format"
+							}
+						}
+					],
+					"description": "Test error handling scenarios"
+				}
+			],
+			"description": "Comprehensive test scenarios for the API"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url_nodejs",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "base_url_laravel",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "listing_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
